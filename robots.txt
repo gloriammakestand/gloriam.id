@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /lama/
+Disallow: /sumber/
 Sitemap: https://gloriam.id/sitemap.xml

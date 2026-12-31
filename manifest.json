@@ -1,24 +1,37 @@
 {
+  "id": "/",
   "name": "Gloriam",
   "short_name": "Gloriam",
-  "description": "Make Stand With Pride",
+  "description": "Make a stand with pride.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
   "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#ffffff",
+  "lang": "id",
+  "categories": [
+    "shopping",
+    "sports"
+  ],
   "icons": [
     {
-      "src": "/favicon.png",
+      "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/favicon.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

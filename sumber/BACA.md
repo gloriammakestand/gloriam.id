@@ -1,0 +1,10 @@
+# Toko Gloriam
+
+Toko ini dibangun dari toko FvcktheRules (sistemnya sama), database dan isinya milik Gloriam.
+
+- `node sumber/bangun.mjs <folder toko FvcktheRules>` membangun ulang berkas di folder ini. Jangan ubah `script.js`, `style.css`, `index.html` langsung.
+- Tampilan hitam putih: `sumber/hitamputih.css`.
+- `sumber/firestore.rules`: ditempel di Firebase Console proyek `gloriam-store`.
+- `sumber/Code.gs`: spreadsheet dan email pesanan (boleh menyusul).
+- Pembayaran dan ongkir: server `payment-worker` di repo toko FvcktheRules, kode pesanan Gloriam selalu diawali `GLRM-`.
+- Admin lama ada di `/lama/admin.html`.
