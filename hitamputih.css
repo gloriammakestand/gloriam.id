@@ -127,3 +127,5 @@ body, #home, .page { background:#fff; color:var(--ink); }
 .card .badge.ready { background:#fff; color:var(--ink); }
 .card .badge.sold { background:#fff; color:#6b6b6b; border-color:#c9c9c9; }
 .card button { text-transform:uppercase; letter-spacing:.06em; }
+.btn-main, .btn-container button, .list-kosong button, #pantauBtn { text-transform:uppercase; letter-spacing:.04em; }
+.steps :is(b, span, i), .langkah :is(b, span) { text-transform:none; }
