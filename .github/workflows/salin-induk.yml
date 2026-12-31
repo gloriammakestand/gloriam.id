@@ -1,0 +1,61 @@
+name: Salin fitur dari FvcktheRules
+
+# Fitur baru di web FvcktheRules (repo diasadhityap-del/fcktherules, publik) digabung ke Gloriam. Penjelasan di tools/salin-induk.mjs.
+# Berjalan tiap 15 menit, atau langsung lewat Actions > Salin fitur dari FvcktheRules > Run workflow.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+concurrency:
+  group: pratinjau-produk
+  cancel-in-progress: false
+
+jobs:
+  salin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PESAN: /tmp/pesan.txt
+      LAPORAN: /tmp/laporan.txt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Gabungkan perubahan
+        run: |
+          git clone -q --single-branch --branch main https://github.com/diasadhityap-del/fcktherules.git /tmp/induk
+          kode=0; node tools/salin-induk.mjs /tmp/induk || kode=$?
+          [ "$kode" = 0 ] || [ "$kode" = 2 ] || exit "$kode"
+      - name: Tes
+        id: tes
+        run: |
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          npm install --silent --no-save --prefix /tmp/pw playwright-core@1.56.1
+          if NODE_PATH=/tmp/pw/node_modules node tools/tes-toko.cjs > /tmp/tes.txt 2>&1; then echo "lulus=1" >> "$GITHUB_OUTPUT"
+          else cat /tmp/tes.txt; { echo "Fitur baru belum dipasang karena tesnya gagal:"; tail -15 /tmp/tes.txt; } >> "$LAPORAN"; fi
+      - name: Pasang
+        if: steps.tes.outputs.lulus == '1'
+        run: |
+          node tools/pratinjau-produk.mjs || echo "Halaman pratinjau menyusul lewat jadwalnya sendiri."
+          git config user.name "salin-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -F "$PESAN"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages akan membangun sendiri."
+      - name: Lapor kalau ada yang harus dicek
+        run: |
+          [ -s "$LAPORAN" ] || exit 0
+          judul="Fitur dari FvcktheRules perlu dicek"
+          if [ -n "$(gh issue list --state open --search "$judul in:title" --json number --jq '.[].number')" ]; then echo "Laporannya sudah ada."; exit 0; fi
+          { echo "Penyalin otomatis berhenti di sini, web Gloriam tidak berubah oleh bagian ini:"; echo; echo '```'; cat "$LAPORAN"; echo '```'; } > /tmp/isi.md
+          gh issue create --title "$judul" --body-file /tmp/isi.md
