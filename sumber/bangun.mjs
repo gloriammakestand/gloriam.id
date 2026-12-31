@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ASAL = process.argv[2], SUMBER = path.dirname(fileURLToPath(import.meta.url)), TUJUAN = path.dirname(SUMBER);
 if (!ASAL || !fs.existsSync(path.join(ASAL, 'script.js'))) { console.error('Isi alamat salinan repo toko utama.'); process.exit(1); }
-const V = '1';   // naikkan setiap kali membangun ulang untuk tayang
+const V = '2';   // naikkan setiap kali membangun ulang untuk tayang
 const isi = {};
 const baca = f => isi[f] ??= fs.readFileSync(path.join(ASAL, f), 'utf8').replace(/\r\n/g, '\n');
 function ganti(f, dari, ke, kali = 1) {

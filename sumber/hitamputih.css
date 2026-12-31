@@ -110,7 +110,7 @@ body, #home, .page { background:#fff; color:var(--ink); }
 .tabel-ukuran tr.dipilih > * { background:var(--ink); color:#fff; }
 .tabel-ukuran tr.dipilih > :first-child { border-radius:6px 0 0 6px; } .tabel-ukuran tr.dipilih > :last-child { border-radius:0 6px 6px 0; }
 .pay-loader-box { border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.12); border-radius:12px; }
-.gallery-grid img, .gallery-grid img:nth-child(n) { border:0; border-radius:6px; background:var(--abu); }
+.gallery-grid img:nth-child(n) { border-radius:2px; background:var(--abu); }
 
 /* kaki halaman hitam */
 .foot, footer, #footer-home footer, #footer-home .foot { background:var(--ink); color:#fff; border:0; }
