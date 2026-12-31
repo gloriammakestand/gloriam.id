@@ -129,3 +129,12 @@ body, #home, .page { background:#fff; color:var(--ink); }
 .card button { text-transform:uppercase; letter-spacing:.06em; }
 .btn-main, .btn-container button, .list-kosong button, #pantauBtn { text-transform:uppercase; letter-spacing:.04em; }
 .steps :is(b, span, i), .langkah :is(b, span) { text-transform:none; }
+
+/* tombol di dalam kotak dan menu: datar, tanpa garis tebal di bawahnya */
+:root { --shadow-sm:none; --pill:var(--r); }
+button:hover, .btn:hover, .btn-main:hover, .btn-row .btn-main:hover, .card button:not(:disabled):hover, .back-btn:hover { background:#000; color:#fff; border-color:#000; box-shadow:none; transform:none; }
+.btn-ghost:hover, .btn-icon:hover, .google-btn:hover, .modal-close:hover, .drawer-head button:hover, .det-guide:hover { background:var(--abu); color:var(--ink); border-color:var(--ink); box-shadow:none; }
+button:active, .btn:active { box-shadow:none; transform:none; }
+.modal-card button:not(.modal-close, [role=tab]), .drawer-head button, .pay-loader-box button { box-shadow:none; border-radius:var(--r); }
+.card:hover { transform:none; box-shadow:none; border-color:var(--ink); }
+input:focus, textarea:focus, select:focus { box-shadow:none; }
