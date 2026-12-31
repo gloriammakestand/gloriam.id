@@ -75,7 +75,6 @@ ganti(f, 'fvcktherules3404@gmail.com', 'gloriammakestand@gmail.com', 2);
 ganti(f, 'https://whatsapp.com/channel/0029VbD2hZqEKyZQXCFpkD2p', 'https://whatsapp.com/channel/0029Vb7jjbj8vd1GK8ZiTz0y');
 potong(f, '                    <nav aria-label="Journal">', '</nav>\n', '', true);
 ganti(f, '© 2026 FVCKTHERULES. All rights reserved.', '© 2026 Gloriam Store. All rights reserved.');
-potong(f, '            <a class="foot-powered"', '</a>\n', '', true);
 ganti(f, "'galeri', 'berita', 'diskusi'].forEach", "'galeri'].forEach");
 ganti(f, "'tentang', 'berita', 'diskusi', 'pantau']", "'tentang', 'pantau']");
 ganti(f, 'Tandai menu aktif (masthead + drawer) dan kabari modul Journal', 'Tandai menu aktif (masthead + drawer)');

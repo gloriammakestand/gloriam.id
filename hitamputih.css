@@ -116,7 +116,11 @@ body, #home, .page { background:#fff; color:var(--ink); }
 .foot, footer, #footer-home footer, #footer-home .foot { background:var(--ink); color:#fff; border:0; }
 .foot :is(a, b, .footer-slogan, .footer-contact-title, .footer-contact-info, .copyright) { color:#fff; }
 .foot .footer-contact-info, .foot .copyright, .foot .foot-cols nav a { color:#c9c9c9; }
-.foot .foot-logo { filter:none; max-width:210px; height:auto; }
+.foot .foot-logo { filter:none; max-width:210px; height:auto; margin:0 0 12px; }
+.foot .foot-powered span { color:#c9c9c9; }
+.foot .foot-powered img { filter:brightness(0) invert(1); opacity:.85; }
+.foot .foot-powered:hover img { opacity:1; }
+.page.active:has(.foot) { padding-bottom:0; }
 .foot .footer-socials a { background:none; color:#fff; border:1px solid #4a4a4a; border-radius:var(--r); box-shadow:none; }
 .foot .footer-socials a:hover { background:#fff; color:var(--ink); }
 .foot .copyright { border-color:#3a3a3a; }
