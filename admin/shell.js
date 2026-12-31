@@ -193,6 +193,7 @@ function go(cat, tab, arg) {
 
   cur = { cat: x.cat, tab: x.tab };
   $("#judul").textContent = x.label;
+  $("a.toko").href = /gloriam/.test(x.cat + x.tab) ? "https://gloriam.id" : "https://fucktherules.my.id";
   document.title = x.label + " | Admin FvcktheRules";
   const k = x.cat + "/" + x.tab;
   document.querySelectorAll("[data-k]").forEach(b => { b.classList.toggle("on", b.dataset.k === k); if (b.dataset.k === k) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });

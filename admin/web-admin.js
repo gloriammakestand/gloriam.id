@@ -1650,6 +1650,8 @@ window.switchPelangganSubTab = (tab) => {
     updatePelangganDeleteBtn();
 };
 
+if (GLORIAM) window.switchPelangganSubTab('pembeli');   // pelanggan lama Gloriam belum punya akun, jadi yang dibuka dulu daftar pembelinya
+
 // Tombol hapus di sebelah TAB PEMBELI: sekali pencet -> tampilkan icon x di tiap baris
 // list yang sedang aktif. Pencet lagi -> icon x disembunyikan lagi (batal, tanpa menghapus apa pun).
 window.togglePelangganDeleteMode = () => {
