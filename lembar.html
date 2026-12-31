@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>Lembar uji</title><style>body{margin:0;background:#888;display:flex;gap:10px;padding:6px}iframe{border:0;width:390px;height:844px;background:#fff;flex:none}</style><div id=w aria-hidden=true style="display:contents"></div><script>
+const q=new URLSearchParams(location.search),t=ms=>new Promise(r=>setTimeout(r,ms));
+const D=(w,i)=>w.document.getElementById(i);
+async function tunggu(f,ms=9000){const a=Date.now();while(Date.now()-a<ms){try{const v=f();if(v)return v}catch(e){}await t(120)}}
+async function pilih(w){await tunggu(()=>w.document.querySelector('#sizeArea .option-box div'));const c=w.document.querySelector('#colorArea .option-box div');if(c)c.click();await t(300);const s=[...w.document.querySelectorAll('#sizeArea .option-box div')].find(x=>!x.classList.contains('disabled'));if(s)s.click();await t(300)}
+async function isi(w,p=''){const n=p?(x=>p+x[0].toUpperCase()+x.slice(1)):(x=>x);const S=(i,v,e='change')=>{const el=D(w,n(i));el.value=v;el.dispatchEvent(new w.Event('input',{bubbles:true}));el.dispatchEvent(new w.Event(e,{bubbles:true}))};
+S('inName','Pembeli Uji');S('inPhone','081200000000');S('inEmail','uji@example.com');S('inAddress','Jalan Uji nomor 1');
+for(const k of ['inProvinsi','inKota','inKecamatan','inKelurahan']){const el=await tunggu(()=>{const e=D(w,n(k));return !e.disabled&&e.options.length>1&&e});if(!el)return;const o=(k==='inProvinsi'&&[...el.options].find(x=>/Yogyakarta/.test(x.text)))||el.options[1];S(k,o.value);await t(500)}
+await t(1200)}
+const L={beranda:async w=>{},bawah:async w=>{const h=w.document.querySelector('#home');h.scrollTop=1e5;w.scrollTo(0,1e5)},detail:pilih,
+form:async w=>{await pilih(w);w.validateDetail();await t(700);await isi(w);w.document.querySelector('#form').scrollTop=+(q.get('s')||0)},
+ringkas:async w=>{await L.form(w);w.validateForm();await t(900)},
+bayar:async w=>{await L.ringkas(w);w.confirmCheckout('single');await t(500);await w.executeCheckout();await t(3000)},
+keranjang:async w=>{await pilih(w);w.addToCart();await t(600);w.openCart();await t(500)},
+krangkas:async w=>{await L.keranjang(w);w.goToCartCheckout();await t(700);await isi(w,'cart');w.validateCartForm();await t(900)},
+menu:async w=>{w.toggleSidebar();await t(700)},ukuran:async w=>{await pilih(w);w.openSize();await t(900)},cari:async w=>{await L.ukuran(w);w.tabUkuran('cari');await t(1200)},masuk:async w=>{w.openAuthModal();await t(600)},galeri:async w=>{},pantau:async w=>{},tentang:async w=>{},arsip:async w=>{},preorder:async w=>{},voucher:async w=>{await L.ringkas(w);w.openVoucherModal('single');await t(500)}};
+const J={detail:'gloriam-x-aaf',po:'imortal-terrace',form:'gloriam-x-aaf',ringkas:'imortal-terrace',bayar:'imortal-terrace',keranjang:'gloriam-x-aaf',krangkas:'gloriam-x-aaf',ukuran:'gloriam-x-aaf',cari:'gloriam-x-aaf',voucher:'gloriam-x-aaf',galeri:'galeri',pantau:'pantau',tentang:'tentang',arsip:'arsip',preorder:'preorder'};
+const ks=(q.get('l')||'beranda').split(',');let sisa=ks.length;(async()=>{for(const k of ks){const f=document.createElement('iframe');f.src='index.html?jalur='+(J[k]||'');document.getElementById('w').append(f);await new Promise(r=>f.onload=r);const w=f.contentWindow;w.addEventListener('unhandledrejection',e=>console.log('TOLAK',k,String(e.reason)));w.onerror=(m)=>console.log('GALAT',k,m);await tunggu(()=>w.document.querySelector('#loader.hide'));try{await L[k](w);console.log(k,JSON.stringify(w.__uji))}catch(e){console.log('GAGAL',k,e.message)}
+if(!--sisa){document.title='SELESAI';const p=document.createElement('p');p.style='position:fixed;left:0;bottom:0;margin:0;font:11px monospace;background:#ff0';p.textContent='SELESAI';document.body.append(p)}}})();
+</script>
