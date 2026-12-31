@@ -2,7 +2,7 @@
    1) Statistik harian (stats/): kunjungan, pengunjung unik hari itu, perangkat baru. Satu permintaan per halaman dibuka.
    2) Aktivitas per perangkat (aktivitas/{hari}_{perangkat}): urutan aksi pelanggan (buka halaman, lihat produk, pilih ukuran/warna,
       isi alamat, bayar, keluar) lengkap dengan jam. Dibaca admin di Insight > Aktivitas.
-   Perangkat dikenali dari ID acak (cookie milik sendiri + localStorage), bukan IP.
+   Perangkat dikenali dari ID acak (cookie milik sendiri di fucktherules.my.id + localStorage), bukan IP.
    Yang dikirim hanya nama aksi, nama produk, ukuran, dan warna. Isi alamat, nama, nomor HP, dan email TIDAK pernah dikirim.
    Situs lain bisa memanggil window.ftrEvent(kode, detail, {once:true}) untuk mencatat aksi sendiri. */
 (function () {

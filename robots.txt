@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /lama/
-Disallow: /sumber/
-Sitemap: https://gloriam.id/sitemap.xml
+Disallow: /admin.html
+Sitemap: https://fucktherules.my.id/sitemap.xml

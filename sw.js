@@ -1,11 +1,21 @@
-const CACHE_NAME = 'gloriam-toko-v2';
+const CACHE_NAME = 'fvcktherules-v62';
 const ASSETS = [
   'index.html',
   'style.css',
-  'hitamputih.css',
   'script.js',
-  'firebase.js',
-  'manifest.json'
+  'journal.js',
+  'admin.html',
+  'admin.js',
+  'admin-kirim.js',
+  'admin-sandbox.js',
+  'admin-kirim.js',
+  'admin.css',
+  'manifest.json',
+  'tema/dasar.css',
+  'tema/warna.css',
+  'tema/angin.css',
+  'tema/lapang.css',
+  'tema/tema.js'
 ];
 
 // Install Service Worker

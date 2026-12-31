@@ -24,6 +24,8 @@ const PAGE_SLUGS = {
     arsip: '/arsip',
     galeri: '/galeri',
     tentang: '/tentang',
+    berita: '/berita',
+    diskusi: '/diskusi',
     pantau: '/pantau'
 };
 
@@ -34,6 +36,8 @@ const SLUG_TO_PAGE = {
     'arsip': 'arsip',
     'galeri': 'galeri',
     'tentang': 'tentang',
+    'berita': 'berita',
+    'diskusi': 'diskusi',
     'pantau': 'pantau',
     'pelunasan': 'pantau',   // alamat lama, sekarang satu halaman
     'resi': 'pantau'
@@ -63,13 +67,15 @@ function updateMeta(title, description) {
 }
 
 const META = {
-    home: { title: 'Gloriam | Kaos Sepak Bola & Streetwear. Make a Stand with Pride', desc: 'Gloriam (gloriam.id), brand kaos dan streetwear sepak bola Indonesia sejak 2024. Lihat katalog, pre order, dan arsip desain. Make a stand with pride.' },
-    katalog: { title: 'Katalog | Gloriam', desc: 'Katalog kaos Gloriam: streetwear sepak bola Indonesia, sablon plastisol, cotton combed.' },
-    preorder: { title: 'Pre Order | Gloriam', desc: 'Pre order kaos sepak bola terbaru dari Gloriam.' },
-    arsip: { title: 'Arsip | Gloriam', desc: 'Arsip kaos dan desain lama Gloriam.' },
-    galeri: { title: 'Galeri | Gloriam', desc: 'Foto kaos dan streetwear sepak bola Gloriam.' },
-    tentang: { title: 'Tentang Gloriam, Streetwear Sepak Bola', desc: 'Where football meets the streets. Built for those who live the game beyond the pitch.' },
-    pantau: { title: 'Cek Pesanan | Gloriam', desc: 'Lihat status pesanan, lacak paket, dan lunasi sisa pembayaran dengan ID Order, email, atau nomor HP.' }
+    home: { title: 'FvcktheRules | FucktheRules', desc: 'FvcktheRules (Fuck the Rules) adalah brand kaos dan streetwear sepak bola Indonesia sejak 2024. Kaos, scarf, pre order, berita, dan jurnal. Born to Disobey.' },
+    katalog: { title: 'Katalog | FvcktheRules', desc: 'Katalog kaos, longsleeve, dan scarf FvcktheRules (FucktheRules): streetwear sepak bola Indonesia.' },
+    preorder: { title: 'Pre Order | FvcktheRules', desc: 'Pre order kaos dan scarf sepak bola terbaru dari FvcktheRules (FucktheRules).' },
+    arsip: { title: 'Arsip | FvcktheRules', desc: 'Arsip kaos dan desain lama FvcktheRules (FucktheRules).' },
+    galeri: { title: 'Galeri | FvcktheRules', desc: 'Foto kaos dan streetwear sepak bola FvcktheRules (FucktheRules).' },
+    tentang: { title: 'Tentang FvcktheRules (FucktheRules)', desc: 'FvcktheRules (Fuck the Rules): soccer culture, street attitude, born to disobey. Clothing label, media platform, publishing space, and community built around football culture.' },
+    berita: { title: 'Berita | FvcktheRules Journal', desc: 'Berita football, Indonesia, dan budaya jalanan dari FvcktheRules.' },
+    pantau: { title: 'Cek Pesanan | FvcktheRules', desc: 'Lihat status pesanan, lacak paket, dan lunasi sisa pembayaran dengan ID Order, email, atau nomor HP.' },
+    diskusi: { title: 'Diskusi | FvcktheRules Journal', desc: 'Diskusi komunitas FvcktheRules: post tim, reaksi, dan balasan.' }
 };
 
 function slugify(text) {
@@ -131,10 +137,10 @@ const awalCart = p => ({ prod: p, size: p.acc ? '-' : '', color: p.acc ? '-' : (
 // ── KERANJANG & ISIAN TERSIMPAN (tahan muat ulang halaman) ──
 // localStorage: isi keranjang (tanpa harga, harga selalu diambil dari data produk terbaru).
 // sessionStorage: isian alamat + pilihan "beli langsung", hilang sendiri saat tab ditutup.
-const KUNCI_KERANJANG = 'glrm_keranjang';
-const KUNCI_PILIHAN = 'glrm_pilihan';
-const KUNCI_BAYAR = 'glrm_bayar';   // sedang di halaman Midtrans penuh
-const KUNCI_FORM = { single: 'glrm_form_single', cart: 'glrm_form_cart' };
+const KUNCI_KERANJANG = 'ftr_keranjang';
+const KUNCI_PILIHAN = 'ftr_pilihan';
+const KUNCI_BAYAR = 'ftr_bayar';   // sedang di halaman Midtrans penuh
+const KUNCI_FORM = { single: 'ftr_form_single', cart: 'ftr_form_cart' };
 const KOLOM_FORM = ['Name', 'Phone', 'Email', 'Address', 'Provinsi', 'Kota', 'Kecamatan', 'Kelurahan'];
 function bacaSimpanan(store, kunci) { try { return JSON.parse(window[store].getItem(kunci)); } catch (e) { return null; } }
 function tulisSimpanan(store, kunci, isi) {
@@ -517,7 +523,7 @@ async function executeCheckout() {
     vibrate(40);
     closeConfirm();
 
-    const SCRIPT_URL = '';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbypW_Y9MnUwXrC0kePXDn-IkSmYW23a5--sMcjzLBahNcXsq9XXsmP3MSPYYnKBd3x56g/exec';
     tampilLoadingBayar('Menyimpan pesanan…');
 
     let kodeBaru = null;
@@ -846,6 +852,9 @@ window.onload = async () => {
         loadPaySettings().catch(() => { });   // info "Bisa DP" di halaman produk langsung ada, tidak menyusul
         initProvinsiDropdown();
 
+        // Berita & diskusi Journal (gagal pun tidak boleh mengganggu toko)
+        import('./journal.js?v=3').then(m => m.initJournal()).catch(err => console.warn('Journal tidak dimuat:', err));
+
         listenBannerText((data) => {
             const barAtas = document.getElementById('barAtas');
             const barBawah = document.getElementById('barBawah');
@@ -1113,7 +1122,7 @@ function renderGallery() {
     const hp = susunGaleri(galleryImages.length, BLOK_HP), pc = susunGaleri(galleryImages.length, BLOK_PC);
     container.innerHTML = galleryImages.map((img, i) => {
         const lebar = hp[i][1] > 8 || pc[i][1] > 11 ? 1200 : 800;
-        return `<img src="${gambar(img, lebar)}" style="--hp:${hp[i][0]};--pc:${pc[i][0]}" alt="Galeri Gloriam" loading="lazy" decoding="async" onclick="vibrate(20); openImage('${gambar(img, 1600)}')">`;
+        return `<img src="${gambar(img, lebar)}" style="--hp:${hp[i][0]};--pc:${pc[i][0]}" alt="Galeri FvcktheRules" loading="lazy" decoding="async" onclick="vibrate(20); openImage('${gambar(img, 1600)}')">`;
     }).join('');
 }
 
@@ -1135,18 +1144,18 @@ function injectFooters() {
         <footer class="foot">
             <div class="wrap foot-in">
                 <div class="foot-brand">
-                    <img src="/logo-gloriam.webp" width="900" height="306" alt="Gloriam" class="foot-logo">
-                    <div class="footer-slogan">MAKE STAND WITH PRIDE</div>
+                    <img src="https://res.cloudinary.com/dfbxrouwf/image/upload/f_auto,q_auto,c_limit,w_600/v1788256148/Tak_berjudul26_20260901160311_g4gy1e.png" alt="FvcktheRules" class="foot-logo">
+                    <div class="footer-slogan">BORN TO DISOBEY</div>
                     <div class="footer-socials">
-                        <a href="https://www.instagram.com/gloriam____" target="_blank" aria-label="Instagram" onclick="vibrate(30)"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/fucktherules.exe?igsi=cDYyZDRnenR3MTY0" target="_blank" aria-label="Instagram" onclick="vibrate(30)"><i class="fab fa-instagram"></i></a>
                         <a href="https://wa.me/6285725706337" target="_blank" aria-label="WhatsApp" onclick="vibrate(30)"><i class="fab fa-whatsapp"></i></a>
-                        <a href="https://shopee.co.id/gloriam__" target="_blank" aria-label="Shopee" onclick="vibrate(30)"><i class="fas fa-shopping-bag"></i></a>
+                        <a href="https://shopee.co.id/fvcktherules__" target="_blank" aria-label="Shopee" onclick="vibrate(30)"><i class="fas fa-shopping-bag"></i></a>
                     </div>
                     <div class="footer-contact-title">KONTAK</div>
                     <div class="footer-contact-info">
                         WhatsApp: <a href="https://wa.me/6285725706337">085725706337</a><br>
-                        Email: <a href="mailto:gloriammakestand@gmail.com">gloriammakestand@gmail.com</a><br>
-                        <a href="https://whatsapp.com/channel/0029Vb7jjbj8vd1GK8ZiTz0y" target="_blank" rel="noopener">Ikuti saluran WhatsApp</a>
+                        Email: <a href="mailto:fvcktherules3404@gmail.com">fvcktherules3404@gmail.com</a><br>
+                        <a href="https://whatsapp.com/channel/0029VbD2hZqEKyZQXCFpkD2p" target="_blank" rel="noopener">Ikuti saluran WhatsApp</a>
                     </div>
                 </div>
                 <div class="foot-cols">
@@ -1160,9 +1169,15 @@ function injectFooters() {
                         <a href="/pantau" onclick="return navLink(event,'pantau')">Cek Pesanan</a>
                         <a href="/tentang" onclick="return navLink(event,'tentang')">Tentang</a>
                     </nav>
+                    <nav aria-label="Journal">
+                        <b>JOURNAL</b>
+                        <a href="/berita" onclick="return navLink(event,'berita')">Berita</a>
+                        <a href="/diskusi" onclick="return navLink(event,'diskusi')">Diskusi</a>
+                        <a href="https://jurnal-fucktherules.my.id/">Situs Journal ↗</a>
+                    </nav>
                 </div>
             </div>
-            <p class="copyright">© 2026 Gloriam Store. All rights reserved.</p>
+            <p class="copyright">© 2026 FVCKTHERULES. All rights reserved.</p>
             <a class="foot-powered" href="https://web.fucktherules.my.id/" target="_blank" rel="noopener">
                 <span>Powered by</span>
                 <img src="/logo-ftr.webp" alt="FucktheRules" width="225" height="330" loading="lazy">
@@ -1170,7 +1185,7 @@ function injectFooters() {
             </a>
         </footer>`;
 
-    ['home', 'pre', 'kat', 'ars', 'about', 'galeri'].forEach(id => {
+    ['home', 'pre', 'kat', 'ars', 'about', 'galeri', 'berita', 'diskusi'].forEach(id => {
         const el = document.getElementById(`footer-${id}`);
         if (el) el.innerHTML = footerHTML;
     });
@@ -1193,7 +1208,7 @@ function showPage(id) {
     routed = true;
     if (META[id]) updateMeta(META[id].title, META[id].desc);
     const menuBtn = document.getElementById('mast');
-    const mainMenus = ['home', 'preorder', 'katalog', 'arsip', 'galeri', 'tentang', 'pantau'];
+    const mainMenus = ['home', 'preorder', 'katalog', 'arsip', 'galeri', 'tentang', 'berita', 'diskusi', 'pantau'];
 
     if (PRODUCT_PAGES.includes(id) && !cart.prod) {
         history.pushState({ page: 'home' }, '', '/');
@@ -1243,7 +1258,7 @@ function aturHeader() {
 }
 document.addEventListener('scroll', e => { if (e.target.classList?.contains('page')) aturHeader(); }, { capture: true, passive: true });
 
-// Tandai menu aktif (masthead + drawer)
+// Tandai menu aktif (masthead + drawer) dan kabari modul Journal
 function onPageChanged(id) {
     aturHeader();
     window.tutupCartToast();
@@ -1254,6 +1269,7 @@ function onPageChanged(id) {
     const tab = document.querySelector('.cats [aria-current]');   // di HP bar atas bisa digeser: tab aktif dibawa ke tengah
     if (tab) tab.parentNode.scrollTo({ left: tab.offsetLeft - (tab.parentNode.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
     if (id === 'galeri') renderGallery();
+    if (window.journalPageShown) window.journalPageShown(id);
 }
 
 // Link menu berupa <a href> asli (bisa dibuka di tab baru), tapi klik biasa tetap SPA
@@ -1383,7 +1399,7 @@ async function cobaBadan() {
     vibrate(20); ftrEv('coba', p.name);
     if (!cart.color) selOpt('color', p.colors.find(c => warnaTersedia(p, c)) || p.colors[0], document.querySelector('#colorArea .option-box > :not(.disabled)'));
     try {
-        const { bukaCobaFoto } = await import('./coba-foto/coba-foto.js?v=b07091e');
+        const { bukaCobaFoto } = await import('./coba-foto/coba-foto.js?v=13');
         await bukaCobaFoto({
             server: SERVER_COBA, teksBeli: 'Beli sekarang',
             keadaan: () => ({
@@ -1611,7 +1627,7 @@ window.tabUkuran = tabUkuran;
 /* ---- Cari ukuran (ukuran.js) ----
    Saran ukuran dihitung dari tabel ukuran yang tampil di halaman, dan tabel itu mengikuti admin (Toko > Tabel Ukuran).
    Jadi kalau angka S di admin dibesarkan jadi seukuran L, orang yang tadinya disarankan L sekarang disarankan S. */
-const KUNCI_BADAN = 'glrm_badan';   // { t: tinggi cm, b: berat kg, longgar }, hanya di HP pembeli, tidak pernah dikirim
+const KUNCI_BADAN = 'ftr_badan';   // { t: tinggi cm, b: berat kg, longgar }, hanya di HP pembeli, tidak pernah dikirim
 const samakanUkuran = u => String(u).trim().toUpperCase().replace(/^([2-9])XL$/, (_, n) => 'X'.repeat(n) + 'L');   // admin boleh menulis 2XL
 function bacaTabelUkuran() {
     const cm = td => parseFloat(String(td?.textContent).replace(',', '.'));
@@ -1981,7 +1997,7 @@ async function onKecamatanChange(modeInput) {
 
 // Ongkir utama: api.co.id lewat server toko (/ongkir), 1 panggilan per kecamatan, jatah gratis 1.000 per bulan.
 // Cadangan: RajaOngkir lewat Apps Script, jatah gratis 100 panggilan per HARI, 2 sampai 3 panggilan per pembeli. Jangan diuji beban, dan jawaban yang berhasil disimpan selama tab terbuka.
-const KUNCI_ONGKIR = 'glrm_ongkir';
+const KUNCI_ONGKIR = 'ftr_ongkir';
 const { area: _areaCache = {}, tarif: _tarifCache = {} } = bacaSimpanan('sessionStorage', KUNCI_ONGKIR) || {};
 const simpanCacheOngkir = () => tulisSimpanan('sessionStorage', KUNCI_ONGKIR, { area: _areaCache, tarif: _tarifCache });
 let _gasWarm = false;
@@ -2729,6 +2745,23 @@ async function saveProfile() {
         msgEl.innerText = 'Gagal menyimpan profil. Coba lagi.';
     }
 }
+
+// ── EASTER EGG: klik logo header 5x cepat ──
+(() => {
+    let count = 0, timer = null;
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.logo')) return;
+        count++;
+        clearTimeout(timer);
+        timer = setTimeout(() => { count = 0; }, 600); // reset kalau jeda >0,6 detik
+        if (count >= 5) {
+            count = 0;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            window.location.href = 'https://fvcktherules3404-sketch.github.io/prediksi/';
+        }
+    }, true);
+})();
 
 // ── EXPORT KE WINDOW ────────────────────────────────────────
 window.toggleSidebar = toggleSidebar;

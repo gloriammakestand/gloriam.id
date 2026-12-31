@@ -4,7 +4,7 @@
 import { UKURAN } from './gabung.js?v=9';
 import { kaosProduk, alamatKaos, alamatDesain, rgbWarna } from './pilih-kaos.js?v=10';
 
-const css = new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('coba-foto.css?v=b07091e', import.meta.url).href; l.onload = l.onerror = ok; document.head.append(l); });
+const css = new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('coba-foto.css?v=10', import.meta.url).href; l.onload = l.onerror = ok; document.head.append(l); });
 const $ = s => dlg.querySelector(s), sentuh = matchMedia('(pointer:coarse)').matches;
 let dlg = null, opsi = null, foto = null, batal = null, nomor = 0, hasil = new Map(), alamat = [], tampil = null;
 const RASIO = 3 / 4, SISI = 1200, MAKS = 10;   // MAKS: gambar per HP per hari, supaya jatah gratisnya terbagi
@@ -165,7 +165,7 @@ async function satukan({ gambar, tertutup, jaket, polos, wajah }, kaos, aktif) {
 }
 
 const hariIni = () => new Date().toISOString().slice(0, 10);
-function hitungPakai(tambah) { try { const [h, n] = (localStorage.getItem('glrm_coba') || '').split(':'), v = (h === hariIni() ? +n || 0 : 0) + tambah; if (tambah) localStorage.setItem('glrm_coba', hariIni() + ':' + v); return v; } catch (e) { return 0; } }
+function hitungPakai(tambah) { try { const [h, n] = (localStorage.getItem('ftr_coba') || '').split(':'), v = (h === hariIni() ? +n || 0 : 0) + tambah; if (tambah) localStorage.setItem('ftr_coba', hariIni() + ':' + v); return v; } catch (e) { return 0; } }
 
 async function proses() {
     batal?.abort(); const tanda = batal = new AbortController(), n = ++nomor, s = opsi.keadaan(), kaos = kaosAktif(s), kunci = alamatKaos(kaos, 500) + (kaos.warna || ''), aktif = () => n === nomor;

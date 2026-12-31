@@ -11,12 +11,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyBkssGDiofEbjyrl2ODOIak9qnFGbQTJBE",
-    authDomain: "gloriam-store.firebaseapp.com",
-    projectId: "gloriam-store",
-    storageBucket: "gloriam-store.firebasestorage.app",
-    messagingSenderId: "170877114918",
-    appId: "1:170877114918:web:561cc1a634a83a937c24e7"
+    apiKey: "AIzaSyCVL_C4opQiKC6fNG_Rw4l-519rQZICH58",
+    authDomain: "fvcktherules-store.firebaseapp.com",
+    projectId: "fvcktherules-store",
+    storageBucket: "fvcktherules-store.firebasestorage.app",
+    messagingSenderId: "382347904485",
+    appId: "1:382347904485:web:6715a7b395d44ad07a5b0c"
 };
 
 // ── MAIN APP (Customer)
@@ -25,7 +25,7 @@ export const db = getFirestore(app);
 export const auth = getAuth(app);
 
 // ── SECONDARY APP (Admin) — auth terpisah, tidak akan tabrakan
-const ADMIN_APP_NAME = 'gloriamAdmin';
+const ADMIN_APP_NAME = 'fvckAdminApp';
 let adminApp;
 const existingAdminApp = getApps().find(a => a.name === ADMIN_APP_NAME);
 adminApp = existingAdminApp ? getApp(ADMIN_APP_NAME) : initializeApp(firebaseConfig, ADMIN_APP_NAME);
@@ -36,13 +36,49 @@ export const adminAuth = getAuth(adminApp);
 // (order, customer, produk, galeri, banner, voucher) pakai adminDb, bukan db.
 export const adminDb = getFirestore(adminApp);
 
+// ── JOURNAL APP (project Firebase jurnal: fvck-journal) — hanya untuk konten Berita & Diskusi.
+// Akun tetap akun toko (auth di atas). Rules Firestore jurnal tidak bisa membaca login project lain,
+// jadi tiap login/daftar juga masuk ke "akun bayangan" di project jurnal (email + password sama).
+// >>> TEMPEL config web app project fvck-journal (Firebase Console > Project settings > Your apps):
+const journalConfig = {
+    apiKey: "AIzaSyAsbMEwu-h28PsRO-h3tDbHqTp6Wgj44oI",
+    authDomain: "fvck-journal.firebaseapp.com",
+    projectId: "fvck-journal",
+    storageBucket: "fvck-journal.firebasestorage.app",
+    messagingSenderId: "681112457847",
+    appId: "1:681112457847:web:3365af3274eb6d03c8ac72"
+};
+export const journalConfigured = !String(journalConfig.apiKey).startsWith("PASTE");
+const JOURNAL_APP_NAME = 'fvckJournalApp';
+const journalApp = getApps().find(a => a.name === JOURNAL_APP_NAME) || initializeApp(journalConfig, JOURNAL_APP_NAME);
+export const journalDb = getFirestore(journalApp);
+export const journalAuth = getAuth(journalApp);
+
+// Masuk (atau buat otomatis) akun bayangan di project jurnal. Tidak pernah melempar error.
+// Mengembalikan { ok, reason }. reason "mismatch" = akun bayangan ada tapi password beda.
+export async function journalShadowSignIn(email, password) {
+    if (!journalConfigured) return { ok: false, reason: 'not-configured' };
+    try { await signInWithEmailAndPassword(journalAuth, email, password); return { ok: true }; }
+    catch (e) {
+        if (!['auth/invalid-credential', 'auth/user-not-found', 'auth/wrong-password'].includes(e.code)) return { ok: false, reason: e.code };
+    }
+    try { await createUserWithEmailAndPassword(journalAuth, email, password); return { ok: true }; }
+    catch (e) {
+        if (e.code === 'auth/email-already-in-use') {
+            try { await sendPasswordResetEmail(journalAuth, email); } catch {}
+            return { ok: false, reason: 'mismatch' };
+        }
+        return { ok: false, reason: e.code };
+    }
+}
+
 // Cloudinary config
-export const CLOUDINARY_BUKTI_CLOUD  = "dekjgqu7q";
-export const CLOUDINARY_BUKTI_PRESET = "gloriam-bukti";
-export const CLOUDINARY_PRODUK_CLOUD = "dpkmdjfbt";
-export const CLOUDINARY_PRODUK_PRESET= "gloriam-produk";
-export const CLOUDINARY_GALERI_CLOUD = "dpkmdjfbt";
-export const CLOUDINARY_GALERI_PRESET= "gloriam-galeri";
+export const CLOUDINARY_BUKTI_CLOUD  = "dfbxrouwf";
+export const CLOUDINARY_BUKTI_PRESET = "underline-bukti";
+export const CLOUDINARY_PRODUK_CLOUD = "dfbxrouwf";
+export const CLOUDINARY_PRODUK_PRESET= "underline-produk";
+export const CLOUDINARY_GALERI_CLOUD = "dfbxrouwf";
+export const CLOUDINARY_GALERI_PRESET= "underline-galeri";
 
 /* ============== CUSTOMER AUTH ============== */
 export async function customerSignUp(email, password) {
@@ -53,6 +89,7 @@ export async function customerSignUp(email, password) {
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString()
     }, { merge: true });
+    journalShadowSignIn(email, password).catch(() => {});   // sambungkan ke akun Journal (tidak menghalangi login toko)
     return cred.user;
 }
 
@@ -64,10 +101,12 @@ export async function customerSignIn(email, password) {
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString()
     }, { merge: true });
+    await journalShadowSignIn(email, password);   // sambungkan ke akun Journal (tidak pernah gagal keras)
     return cred.user;
 }
 
 export async function customerSignOut() {
+    try { await signOut(journalAuth); } catch {}
     await signOut(auth);
 }
 
@@ -82,6 +121,10 @@ export async function customerSignInGoogle() {
         createdAt: new Date().toISOString(),
         lastLoginAt: new Date().toISOString()
     }, { merge: true });
+    try {   // coba sambungkan ke akun Journal; kalau tidak bisa, balasan Journal minta password sekali
+        const gc = GoogleAuthProvider.credentialFromResult(cred);
+        if (journalConfigured && gc) await signInWithCredential(journalAuth, gc);
+    } catch (e) { console.warn('Journal (Google) belum tersambung:', e.code || e); }
     return cred.user;
 }
 
@@ -149,7 +192,7 @@ export function bersihkanPrefix(p) { return String(p || '').toUpperCase().replac
 // ID PEMESANAN (identitas utama order, permanen): PREFIX-XXXXXX. Disimpan di field `kodePelunasan`
 // (nama field lama dipertahankan supaya pelunasan/lacak/riwayat existing tidak putus).
 // Order lama dengan 5 karakter acak tetap valid dan tidak diubah.
-export function buatKodePelunasan(prefix) { return 'GLRM-' + randStr(6); }
+export function buatKodePelunasan(prefix) { return (bersihkanPrefix(prefix) || 'FVCK') + '-' + randStr(6); }
 function namaProdukUtama(o) {
     if (Array.isArray(o.produk)) return (o.produk[0] && o.produk[0].nama) || '';
     return o.produk || o.produkText || '';
@@ -827,7 +870,7 @@ export function listenPoTrack(cb) {
 }
 
 /* ----- Admin: backfill / sinkron order lama (aman diulang) -----
-   - beri ID bila belum punya (prefix dari artikel, selalu GLRM) -- ID yang sudah ada TIDAK diubah
+   - beri ID bila belum punya (prefix dari artikel, fallback FVCK) -- ID yang sudah ada TIDAK diubah
    - buat/lengkapi lacak/{kode}
    - Pre Order: buat event "Pesanan dibuat" (waktu order asli), "Pelunasan" bila sudah lunas setelah DP,
      dan salin langkah lama per-artikel (vendor/jadi/kirim) jadi update manual di timeline order tsb.

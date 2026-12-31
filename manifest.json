@@ -1,18 +1,19 @@
 {
   "id": "/",
-  "name": "Gloriam",
-  "short_name": "Gloriam",
-  "description": "Make a stand with pride.",
+  "name": "FvcktheRules",
+  "short_name": "FvcktheRules",
+  "description": "Soccer culture. Street attitude. Born to Disobey.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#ffffff",
+  "background_color": "#181763",
+  "theme_color": "#111111",
   "lang": "id",
   "categories": [
     "shopping",
-    "sports"
+    "sports",
+    "news"
   ],
   "icons": [
     {
