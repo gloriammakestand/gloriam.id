@@ -63,12 +63,12 @@ function updateMeta(title, description) {
 }
 
 const META = {
-    home: { title: 'Gloriam | Make a Stand with Pride', desc: 'Soccer culture, street attitude. Gloriam is built for those who carry football into everyday life. Make a stand with pride.' },
-    katalog: { title: 'Katalog | Gloriam', desc: 'Koleksi lengkap Gloriam Store.' },
-    preorder: { title: 'Pre Order | Gloriam', desc: 'Pre order produk terbaru Gloriam.' },
-    arsip: { title: 'Arsip | Gloriam', desc: 'Koleksi arsip Gloriam Store.' },
-    galeri: { title: 'Galeri | Gloriam', desc: 'Galeri foto Gloriam Store.' },
-    tentang: { title: 'Tentang Kami | Gloriam', desc: 'Where football meets the streets. Built for those who live the game beyond the pitch.' },
+    home: { title: 'Gloriam | Kaos Sepak Bola & Streetwear. Make a Stand with Pride', desc: 'Gloriam (gloriam.id), brand kaos dan streetwear sepak bola Indonesia sejak 2024. Lihat katalog, pre order, dan arsip desain. Make a stand with pride.' },
+    katalog: { title: 'Katalog | Gloriam', desc: 'Katalog kaos Gloriam: streetwear sepak bola Indonesia, sablon plastisol, cotton combed.' },
+    preorder: { title: 'Pre Order | Gloriam', desc: 'Pre order kaos sepak bola terbaru dari Gloriam.' },
+    arsip: { title: 'Arsip | Gloriam', desc: 'Arsip kaos dan desain lama Gloriam.' },
+    galeri: { title: 'Galeri | Gloriam', desc: 'Foto kaos dan streetwear sepak bola Gloriam.' },
+    tentang: { title: 'Tentang Gloriam, Streetwear Sepak Bola', desc: 'Where football meets the streets. Built for those who live the game beyond the pitch.' },
     pantau: { title: 'Cek Pesanan | Gloriam', desc: 'Lihat status pesanan, lacak paket, dan lunasi sisa pembayaran dengan ID Order, email, atau nomor HP.' }
 };
 
