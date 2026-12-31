@@ -3,7 +3,7 @@
    Setelan Proyek > Properti Skrip: isi SECRET (karangan sendiri, sama dengan GAS_SECRET_GLORIAM di server bayar).
    Isi juga BREVO_KEY (kunci API Brevo) supaya email dikirim lewat Brevo. Tanpa itu, atau kalau Brevo gagal, email lewat Gmail.
    Terapkan > Aplikasi web: jalankan sebagai Saya, akses Siapa saja. */
-const TOKO = 'Gloriam', SITUS = 'https://gloriam.id', TAB = 'Pesanan web', PENGIRIM = 'pesanan@fucktherules.my.id';
+const TOKO = 'Gloriam', SITUS = 'https://gloriam.id', TAB = 'Pesanan web', PENGIRIM = 'gloriam@fucktherules.my.id';
 const KOLOM = ['Waktu', 'ID Pemesanan', 'Status', 'Nama', 'WhatsApp', 'Email', 'Alamat', 'Produk', 'Tambahan', 'Warna', 'Ukuran', 'Harga kaos', 'Ongkir', 'Voucher', 'Total', 'Dibayar', 'Sisa', 'Metode'];
 const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 const aman = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
