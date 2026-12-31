@@ -180,8 +180,8 @@ ganti(f, "      - 'tools/katalog-meta*.mjs'\n", '');
 for (const x of ['gerak.js', 'ukuran.js', 'ukuran.css', 'payment-config.js', 'coba-foto/coba-foto.js']) baca(x);
 isi['coba-foto/coba-foto.js'] = isi['coba-foto/coba-foto.js'].replaceAll('ftr_coba', 'glrm_coba');
 isi['hitamputih.css'] = fs.readFileSync(path.join(SUMBER, 'hitamputih.css'), 'utf8');
-isi['404.html'] = isi['index.html'].replace('<script defer src="ftr-track.js" data-site="gloriam"></script>', '');
-isi['404.html'] = isi['404.html'].replace('</head>', '<script defer src="/ftr-track.js" data-site="gloriam"></script></head>');
+isi['index.html'] = isi['index.html'].replace('src="ftr-track.js"', 'src="/ftr-track.js"');   // tetap ketemu di /nama-produk/form
+isi['404.html'] = isi['index.html'];
 
 /* ---------- pastikan tidak ada sisa toko utama ---------- */
 const BOLEH = [/https:\/\/fvck-(pay|coba-foto)\.[a-z.]+/g, /"fvck-pay"/g, /https:\/\/fvck-pay\.namakamu/g, /city-fucktherules/g, /fucktherules\\\.my\\\.id/g, /domain=\.fucktherules\.my\.id/g];
