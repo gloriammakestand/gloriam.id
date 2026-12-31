@@ -502,6 +502,17 @@ function closeConfirm() {
     if (m) m.style.display = 'none';
 }
 
+// Invoice dikirim server. Apps Script hanya mencatat, kecuali invoice gagal: alamat emailnya diteruskan supaya dia yang mengirim.
+let pesananDicatat = null;
+async function catatPesanan(url, orderData) {
+    let ok = false;
+    if (orderData.email) try { ok = (await payApi('/invoice', { kode: orderData.kodePelunasan })).ok; } catch (e) { console.warn('invoice:', e); }
+    if (url) await fetch(url, {
+        method: "POST", mode: "no-cors", cache: "no-cache", keepalive: true,
+        headers: { "Content-Type": "text/plain" }, body: JSON.stringify(ok ? { ...orderData, email: '' } : orderData)
+    }).catch(err => console.error(err));
+}
+
 async function executeCheckout() {
     vibrate(40);
     closeConfirm();
@@ -559,10 +570,7 @@ async function executeCheckout() {
 
             if (appliedVoucher) removeVoucher('single');
 
-            if (SCRIPT_URL) fetch(SCRIPT_URL, {
-                method: "POST", mode: "no-cors", cache: "no-cache",
-                headers: { "Content-Type": "text/plain" }, body: JSON.stringify(orderData)
-            }).catch(err => console.error(err));
+            pesananDicatat = catatPesanan(SCRIPT_URL, orderData);
 
             document.getElementById('inName').value = '';
             document.getElementById('inPhone').value = '';
@@ -617,10 +625,7 @@ async function executeCheckout() {
 
             if (appliedVoucher) removeVoucher('cart');
 
-            if (SCRIPT_URL) fetch(SCRIPT_URL, {
-                method: "POST", mode: "no-cors", cache: "no-cache",
-                headers: { "Content-Type": "text/plain" }, body: JSON.stringify(orderData)
-            }).catch(err => console.error(err));
+            pesananDicatat = catatPesanan(SCRIPT_URL, orderData);
 
             cartItems = [];
             simpanKeranjang();
@@ -3259,6 +3264,7 @@ async function bayarHalamanPenuh(kode, tahap, batal) {
         if (payFb.tampil) isiCadangan();
         tulisSimpanan('sessionStorage', KUNCI_BAYAR, { kode, tahap });   // supaya tombol "kembali" di HP tetap bisa melanjutkan
         tampilLoadingBayar('Membuka halaman pembayaran…');
+        await Promise.race([pesananDicatat, new Promise(res => setTimeout(res, 4000))]);   // pindah halaman membatalkan pencatatan yang belum selesai
         location.href = payFb.url;
     } catch (e) {
         console.error(e);
