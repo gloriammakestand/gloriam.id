@@ -1,6 +1,7 @@
 name: Salin fitur dari FvcktheRules
 
 # Fitur baru di web FvcktheRules (repo diasadhityap-del/fcktherules, publik) digabung ke Gloriam. Penjelasan di tools/salin-induk.mjs.
+# Warna di gaya baru otomatis dijadikan hitam putih.
 # Berjalan tiap 15 menit, atau langsung lewat Actions > Salin fitur dari FvcktheRules > Run workflow.
 on:
   schedule:
