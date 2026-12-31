@@ -122,7 +122,7 @@ body, #home, .page { background:#fff; color:var(--ink); }
 .foot .copyright { border-color:#3a3a3a; }
 
 /* label di foto produk: pre order hitam, ready putih, habis abu */
-.card .badge { font-family:var(--font); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--ink); border-radius:4px; padding:6px 9px; }
+.card .badge { font-family:var(--font-ui); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--ink); border-radius:4px; padding:6px 9px; }
 .card .badge.pre { background:var(--ink); color:#fff; }
 .card .badge.ready { background:#fff; color:var(--ink); }
 .card .badge.sold { background:#fff; color:#6b6b6b; border-color:#c9c9c9; }
