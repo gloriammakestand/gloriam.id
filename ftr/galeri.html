@@ -1,0 +1,49 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><script>
+const t=new URLSearchParams(location.search).get('t')||'default';document.documentElement.dataset.tema=t;
+document.write(t==='default'?'<link rel=stylesheet href="style.css">':'<link rel=stylesheet href="tema/dasar.css"><link rel=stylesheet href="tema/'+t+'.css">');</script>
+<body><div class="page active" id="galeri" style="display:block"><div class="wrap layout"><h1 class="page-title">Galeri</h1><p class="page-sub">Football. Streets. Born to Disobey.</p><div class="gallery-grid" id="gallery-container"></div></div></div><script>
+let galleryImages=[];
+const gambar = (url, lebar) => String(url || '').replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/, `$1f_auto,q_auto,c_limit,w_${lebar}/`);
+const BLOK_HP = [   // 12 kolom
+    [[1, 1, 12, 15]],
+    [[1, 1, 7, 18], [8, 1, 5, 8], [8, 9, 5, 10]],
+    [[1, 1, 12, 9]],
+    [[1, 1, 5, 8], [6, 1, 7, 12], [1, 9, 5, 13], [6, 13, 7, 9]],
+    [[1, 1, 8, 12], [9, 1, 4, 12]],
+    [[1, 1, 5, 11], [6, 1, 7, 17], [1, 12, 5, 6]],
+];
+const BLOK_PC = [   // 24 kolom
+    [[1, 1, 9, 14], [10, 1, 9, 8], [19, 1, 6, 8], [10, 9, 15, 6]],
+    [[1, 1, 6, 11], [7, 1, 11, 11], [18, 1, 7, 11]],
+    [[1, 1, 7, 9], [8, 1, 11, 16], [19, 1, 6, 6], [19, 7, 6, 10], [1, 10, 7, 7]],
+    [[1, 1, 14, 11], [15, 1, 10, 11]],
+    [[1, 1, 24, 12]],
+];
+function susunGaleri(jumlah, blok) {
+    const letak = [];
+    let i = 0, baris = 0;
+    while (letak.length < jumlah) {
+        const sisa = jumlah - letak.length, urut = blok.map((_, n) => blok[(i + n) % blok.length]);
+        // pilih blok yang pas dengan sisa foto, jadi tidak pernah ada kotak kosong di akhir
+        const b = urut.find(x => x.length <= sisa && (sisa - x.length !== 1 || blok === BLOK_HP) && (x.length > 1 || blok === BLOK_HP)) || urut.find(x => x.length <= sisa);
+        b.forEach(([k, r, w, h]) => letak.push([`${baris + r} / ${k} / span ${h} / span ${w}`, w]));
+        baris += Math.max(...b.map(x => x[1] + x[3] - 1));
+        i = blok.indexOf(b) + 1;
+    }
+    return letak;
+}
+
+function renderGallery() {
+    const container = document.getElementById('gallery-container');
+    if (!container) return;
+    container.innerHTML = '';
+    const hp = susunGaleri(galleryImages.length, BLOK_HP), pc = susunGaleri(galleryImages.length, BLOK_PC);
+    container.innerHTML = galleryImages.map((img, i) => {
+        const lebar = hp[i][1] > 8 || pc[i][1] > 11 ? 1200 : 800;
+        return `<img src="${gambar(img, lebar)}" style="--hp:${hp[i][0]};--pc:${pc[i][0]}" alt="Galeri FvcktheRules" loading="lazy" decoding="async" onclick="vibrate(20); openImage('${gambar(img, 1600)}')">`;
+    }).join('');
+}
+
+
+fetch('https://firestore.googleapis.com/v1/projects/fvcktherules-store/databases/(default)/documents/galeri?pageSize=100').then(r=>r.json()).then(d=>{const n=v=>v?+(v.integerValue??v.doubleValue??0):0;galleryImages=(d.documents||[]).sort((a,b)=>n(a.fields.order)-n(b.fields.order)).map(x=>x.fields.url.stringValue);document.title='foto '+galleryImages.length;renderGallery();document.querySelectorAll('img').forEach(i=>i.loading='eager');scrollTo(0,+(new URLSearchParams(location.search).get('s')||0))});
+</script></body></html>
