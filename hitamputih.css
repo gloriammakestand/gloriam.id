@@ -116,7 +116,7 @@ body, #home, .page { background:#fff; color:var(--ink); }
 .foot, footer, #footer-home footer, #footer-home .foot { background:var(--ink); color:#fff; border:0; }
 .foot :is(a, b, .footer-slogan, .footer-contact-title, .footer-contact-info, .copyright) { color:#fff; }
 .foot .footer-contact-info, .foot .copyright, .foot .foot-cols nav a { color:#c9c9c9; }
-.foot .foot-logo { filter:none; max-width:210px; height:auto; margin:0 0 12px; }
+.foot .foot-logo { filter:none; max-width:210px; height:auto; }
 .foot .foot-powered span { color:#c9c9c9; }
 .foot .foot-powered img { filter:brightness(0) invert(1); opacity:.85; }
 .foot .foot-powered:hover img { opacity:1; }
